@@ -1,0 +1,16 @@
+# Standard 8B Dense Control (Matched Llama-3 8B architecture, tied embeddings, standard softmax)
+vocab_size: 50304          # Set to 128256 for Llama-3 tokenizer
+n_layers: 32
+d_model: 4096
+n_heads: 32
+n_kv_heads: 8
+d_ff: 14336
+max_seq_len: 2048
+rope_theta: 500000.0
+norm_eps: 1.0e-5
+tie_embeddings: true
+
+use_chorus_ple: false
+use_grad_tied_residual: false
+use_sigsoftmax: false
+ce_chunk_size: 1024

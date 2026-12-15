@@ -1,0 +1,25 @@
+# CHORUS-GRAD 8B (Pareto Core: Chorus-PLE 1.0B + Grad-Tied Residual + 2-Scalar Sigsoftmax)
+vocab_size: 50304          # Set to 128256 for Llama-3 tokenizer
+n_layers: 32
+d_model: 4096
+n_heads: 32
+n_kv_heads: 8
+d_ff: 14336
+max_seq_len: 2048
+rope_theta: 500000.0
+norm_eps: 1.0e-5
+tie_embeddings: true
+
+use_chorus_ple: true
+ple_dim: 256
+ple_n_hash_heads: 4
+ple_hash_buckets: 5242880  # ~1.0B offloadable DRAM params (~2 GB/GPU sharded on 8 GPUs)
+ple_odd_only: true
+ple_basis_gate_groups: 8
+
+use_grad_tied_residual: true
+grad_tie_lambda: 0.25
+grad_tie_rank: 256
+
+use_sigsoftmax: true
+ce_chunk_size: 1024

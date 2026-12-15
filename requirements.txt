@@ -1,0 +1,4 @@
+torch>=2.4.0
+safetensors>=0.4.5
+numpy>=1.26.0
+pyyaml>=6.0
