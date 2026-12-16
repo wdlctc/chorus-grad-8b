@@ -2,22 +2,7 @@
 
 Production-ready multi-node FSDP pretraining codebase for scaling **`CHORUS-GRAD`** (`Chorus-PLE` + `Gradient-Scaled Residual Tying` + `2-Scalar Generalized Sigsoftmax`, **strictly `1.0×` LM-head inference FLOPs**) to **8B parameters** on **H100 / B200** clusters.
 
-Built directly on the empirical lessons from our 142M → 330M (40 TPP) → 1B Dense (20 TPP) → 1B 8-Expert MoE scaling study ([`wdlctc/chorus-grad`](https://github.com/wdlctc/chorus-grad)):
-
-## Architecture & Micro-Design Schematics
-
-### End-to-End 8B Blueprint (`32L` Backbone + `1.0×` Folded LM Head)
-![CHORUS-GRAD 8B Architecture Overview](assets/diagrams/arch_overview_8b.png)
-
-### Algorithm Micro-Designs (Modules A–D)
-![CHORUS-GRAD 8B Algorithm Micro-Designs](assets/diagrams/micro_designs_algorithm.png)
-
-### 8B Multi-Node Systems Micro-Designs (Modules E–G)
-![CHORUS-GRAD 8B Systems Micro-Designs](assets/diagrams/micro_designs_systems_8b.png)
-
-> Regenerate all PNG & vector PDF diagrams via `python3 tools/generate_arch_diagrams.py`.
-
----
+Built directly on the empirical lessons from our 142M → 330M (40 TPP) → 1B Dense (20 TPP) → 1B 8-Expert MoE scaling study ([blog post](https://wdlctc.github.io/chorus-grad.html)):
 
 ## Key Architectural & Systems Upgrades for 8B
 
